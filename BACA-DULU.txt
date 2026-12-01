@@ -1,0 +1,66 @@
+DUITQHU - CARA PASANG DI IPHONE
+
+Isi folder ini adalah aplikasi lengkap (tanpa server, tanpa akun, tanpa iklan):
+  index.html, manifest.webmanifest, sw.js, icon-180.png, icon-192.png, icon-512.png
+Semua file harus diunggah bersama, dalam satu folder.
+
+1) Taruh di alamat web (HTTPS), pilih salah satu yang gratis:
+
+   A. Netlify Drop (paling mudah, tanpa instal apa pun)
+      - Buka https://app.netlify.com/drop dan masuk/daftar.
+      - Seret folder ini ke halaman itu. Anda langsung mendapat alamat seperti https://nama-acak.netlify.app
+      - Di pengaturan situs, ganti nama alamat menjadi yang sulit ditebak.
+
+   B. GitHub Pages
+      - Buat repositori baru, unggah semua file, lalu Settings > Pages > Deploy from branch (main, folder root).
+      - Catatan: repositori gratis bersifat publik, jadi kode aplikasi terlihat orang lain. Data keuangan Anda
+        TIDAK ada di sana karena tersimpan hanya di HP.
+
+2) Di iPhone, buka alamat itu dengan SAFARI (bukan Chrome).
+   Ketuk tombol Bagikan > Tambah ke Layar Utama > Tambah.
+   Selanjutnya buka dari ikon di layar utama. Aplikasi tampil layar penuh dan bisa dipakai tanpa internet.
+
+3) Pindahkan data lama dari dashboard laptop (sekali saja):
+   - Di dashboard laptop klik "Ekspor cadangan" untuk mendapat file .json.
+   - Kirim file itu ke iPhone (AirDrop atau iCloud Drive).
+   - Di aplikasi: tab Data > Impor cadangan > pilih file > Ya, ganti.
+
+4) Cadangan rutin (supaya aman bila HP hilang atau rusak):
+   - Di aplikasi: tab Data > Ekspor cadangan > Simpan ke Files / iCloud Drive / AirDrop ke laptop.
+   - Aplikasi mengingatkan bila sudah 7 hari tanpa cadangan.
+   - Di laptop: dashboard > Impor cadangan > pilih file > klik Simpan. Dashboard laptop menjadi data induk.
+
+PENTING
+- Data aplikasi ada di penyimpanan Safari milik ikon layar utama. Menghapus ikon/aplikasi menghapus datanya.
+  Jangan hapus sebelum mengekspor cadangan.
+- Data tersimpan otomatis setiap ada perubahan (tidak perlu tombol Simpan).
+- Jika nanti file aplikasi diperbarui, unggah ulang ke alamat yang sama, buka aplikasi dua kali agar versi baru aktif.
+  Data tidak ikut terhapus.
+
+KUNCI PIN
+- Aktifkan di tab Data > Kunci PIN > Aktifkan PIN (6 angka).
+- Aplikasi terkunci saat dibuka dan saat kembali dari aplikasi lain (sesuai pilihan "Kunci otomatis").
+- Salah PIN 5 kali: dikunci sementara, makin lama bila terus salah.
+- Lupa PIN: pilih "Lupa PIN?" di layar kunci. Ini menghapus semua data di HP, lalu impor file cadangan.
+- PIN tidak ikut masuk ke file cadangan. File cadangan tidak terkunci, simpan di tempat aman.
+
+MEMPERBARUI APLIKASI (dari versi sebelumnya)
+- Unggah ulang SEMUA file ke repositori GitHub dengan nama yang sama (Add file > Upload files, lalu Commit).
+- Tunggu 1-2 menit, lalu tutup aplikasi sepenuhnya dan buka dua kali agar versi baru aktif. Data tidak terhapus.
+
+FITUR BARU
+- Ringkasan: kotak "Boleh dibelanjakan hari ini", checklist tagihan lunas bulan ini (dengan peringatan jatuh tempo dan terlambat), dan progres tujuan tabungan dengan tombol "Tambah setoran".
+- Catat: tombol isi cepat dari catatan yang sering dipakai, ketuk catatan untuk mengubah atau menghapus, pencarian, dan pemasukan tambahan sekali saja.
+- Riwayat (tab baru): grafik pengeluaran 6 bulan, perbandingan kategori dengan bulan lalu, dan ringkasan per bulan.
+- Data: tombol "Ekspor CSV" (pemisah titik koma, bisa dibuka di Excel atau Google Sheets).
+- Cadangan lama tetap bisa diimpor. Dashboard laptop menjaga data baru ini saat impor dan ekspor, tetapi belum menampilkannya.
+
+PERIODE GAJIAN DAN SALDO BAWAAN (baru)
+- Bulan di DuitQhu kini mengikuti tanggal gajian, bukan tanggal 1. Bawaan: gajian tanggal 30 (atau akhir bulan bila bulan itu lebih pendek).
+  Contoh: periode "Des 2026" = 30 Nov sampai 29 Des. Belanja tanggal 30 Nov otomatis masuk periode Des.
+- Ubah tanggal gajian di tab Data > Periode gajian (isi 31 untuk "akhir bulan").
+- Saldo bawaan: sisa (atau kekurangan) periode sebelumnya otomatis dibawa ke periode berikutnya. Jika periode lalu minus, minus itu memotong periode ini.
+- Saldo awal: isi di tab Data bila ingin memulai dengan uang yang sudah ada di tangan.
+- Periode sebelum catatan pertama ditampilkan "-" di Riwayat.
+- Pemasukan dan biaya tetap dianggap sama tiap periode.
+- Tombol "Perbarui aplikasi" di tab Data memuat versi terbaru tanpa menghapus data.
