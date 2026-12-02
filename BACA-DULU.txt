@@ -80,3 +80,6 @@ TAMPILAN BARU TAHAP 1 (versi 10)
 
 TAMPILAN BARU TAHAP 2 (versi 11)
 - Ringkasan lebih padat: pemberitahuan jadi satu baris yang bisa ditutup (tombol x), kartu "boleh dibelanjakan hari ini" kini memuat sisa bebas dan bar pemakaian anggaran, angka kunci dirangkum dalam satu kartu.
+
+TAMPILAN BARU TAHAP 3 (versi 12)
+- Tombol + hijau mengambang di pojok kanan bawah (tab Ringkasan, Riwayat, Data). Ketuk untuk membuka lembar catat cepat dari bawah; setelah disimpan lembar menutup dan muncul pesan "Tersimpan". Di tab Catat tombol ini disembunyikan karena formnya sudah di atas.

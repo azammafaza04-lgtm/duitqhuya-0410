@@ -218,6 +218,20 @@ body{display:flex;flex-direction:column;padding:0!important}
 .scroller{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px))}
 .tabs{position:static;flex:none}
 body.kb .tabs{display:none}
+body.kb .fab{display:none}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(var(--tabh,76px) + 16px);width:56px;height:56px;border-radius:28px;border:0;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(15,107,92,.35);z-index:40;cursor:pointer;touch-action:manipulation;padding:0}
+.fab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.wrap{padding-bottom:88px}
+.sheet{position:fixed;left:0;right:0;top:0;bottom:var(--kb,0px);z-index:60;display:flex;align-items:flex-end}
+.sheetbg{position:absolute;inset:0;background:rgba(23,33,28,.5)}
+.sheetbox{position:relative;width:100%;max-width:640px;margin:0 auto;background:var(--surface);border-radius:24px 24px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom,0px));max-height:100%;overflow:auto;box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 6px}
+.sheethead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sheethead h2{font-size:1.1rem}
+.sheethead button{width:44px;height:44px;margin-right:-10px;border:0;background:none;color:var(--muted);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.sheethead svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabh,76px) + 20px);background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:14px;font-weight:500;z-index:70;max-width:calc(100% - 32px);text-align:center}
+.sheet[hidden],.fab[hidden],.toast[hidden]{display:none!important}
 
 html,body,.lock,button,.btn,label,select,input{touch-action:manipulation}
 .pad button,.tabs button,.pad span{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -362,13 +376,23 @@ input[type=search]{-webkit-appearance:none;appearance:none}
       </section>
       <section class="panel">
         <h2>Versi aplikasi</h2>
-        <p class="hint">Versi 11 · 2 Des 2026. Jika setelah mengunggah pembaruan ke GitHub tampilan masih lama, tekan tombol ini. Data Anda tidak terhapus.</p>
+        <p class="hint">Versi 12 · 2 Des 2026. Jika setelah mengunggah pembaruan ke GitHub tampilan masih lama, tekan tombol ini. Data Anda tidak terhapus.</p>
         <div><button class="btn" id="updateBtn" type="button">Perbarui aplikasi</button></div>
       </section>
       <p class="foot">Acuan rasio memakai kebiasaan umum perencana keuangan (cicilan maksimal 30% pendapatan, tabungan 20%, dana darurat 6 bulan kebutuhan). Sesuaikan dengan kondisi Anda. Bukan nasihat keuangan.</p>
     </div>
   </main>
 </div></div>
+<button type="button" class="fab" id="fab" aria-label="Catat pengeluaran cepat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<div class="sheet" id="sheet" hidden>
+  <div class="sheetbg" id="sheetBg"></div>
+  <section class="sheetbox" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="grab"></div>
+    <div class="sheethead"><h2 id="sheetTitle">Catat pengeluaran</h2><button type="button" id="sheetClose" aria-label="Tutup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div id="sheetBody"></div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
 <nav class="tabs" aria-label="Menu utama">
     <button type="button" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Ringkasan</button>
     <button type="button" data-go="log"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Catat</button>
@@ -546,6 +570,8 @@ function showTab(n){
   document.querySelectorAll('[data-tab]').forEach(function(el){el.hidden=el.getAttribute('data-tab')!==n});
   document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-current',b.getAttribute('data-go')===n?'page':'false')});
   var sc=document.getElementById('scroller');if(sc) sc.scrollTop=0;setMeta({tab:n});
+  var fb=document.getElementById('fab'); if(fb) fb.hidden=(n==='log');
+  if(sheetOpen) closeSheet();
 }
 
 /* ---------- hitungan ---------- */
@@ -857,6 +883,27 @@ function fmtShort(n){
   if(n>=1e3) return Math.round(n/1e3)+'rb';
   return String(n);
 }
+/* ---------- tombol + dan lembar catat cepat ---------- */
+var sheetOpen=false, toastT=0;
+function openSheet(){
+  var sh=document.getElementById('sheet'), form=document.getElementById('txForm');
+  buildTxForm();
+  document.getElementById('sheetBody').appendChild(form);
+  sh.hidden=false; sheetOpen=true;
+  setTimeout(function(){var a=document.getElementById('txAmt'); if(a) a.focus()},60);
+}
+function closeSheet(){
+  if(!sheetOpen) return;
+  var form=document.getElementById('txForm');
+  document.getElementById('txPanel').appendChild(form);
+  document.getElementById('sheet').hidden=true; sheetOpen=false;
+  if(document.activeElement&&document.activeElement.blur) document.activeElement.blur();
+}
+function showToast(t){
+  var el=document.getElementById('toast'); el.textContent=t; el.hidden=false;
+  clearTimeout(toastT); toastT=setTimeout(function(){el.hidden=true},2800);
+}
+function setTabH(){var n=document.querySelector('.tabs'); if(n&&n.offsetHeight) document.documentElement.style.setProperty('--tabh',n.offsetHeight+'px')}
 function renderChips(){
   var el=document.getElementById('chips'); if(!el) return;
   var map={};
@@ -1267,7 +1314,7 @@ function buildTxForm(){
     var n=parseInt(amt.value.replace(/\D/g,''),10)||0;
     if(!n){amt.focus();return}
     S.tx.push({id:uid(),date:date.value||ds(pStart(S.month)),cat:cat.value,note:note.value.trim(),amount:n});
-    lastCat=cat.value;note.value='';amt.value='';changed(false);amt.focus();
+    lastCat=cat.value;var msg='Tersimpan: '+rp(n)+' \u00b7 '+cat.value;note.value='';amt.value='';changed(false);if(sheetOpen){closeSheet();showToast(msg)}else amt.focus();
   };
   buildExtraForm();
 }
@@ -1460,6 +1507,12 @@ if(raw){try{S=norm(JSON.parse(raw));loaded=true}catch(e){}}
 document.getElementById('exportBtn').addEventListener('click',exportBackup);
 document.getElementById('csvBtn').addEventListener('click',exportCsv);
 document.getElementById('repBtn').addEventListener('click',makeReport);
+document.getElementById('fab').addEventListener('click',openSheet);
+document.getElementById('sheetBg').addEventListener('click',closeSheet);
+document.getElementById('sheetClose').addEventListener('click',closeSheet);
+document.addEventListener('keydown',function(e){if(e.key==='Escape') closeSheet()});
+window.addEventListener('resize',setTabH);
+if(window.visualViewport){var vv=window.visualViewport;var vvFix=function(){document.documentElement.style.setProperty('--kb',Math.max(0,window.innerHeight-vv.height-vv.offsetTop)+'px')};vv.addEventListener('resize',vvFix);vv.addEventListener('scroll',vvFix)}
 document.getElementById('icsPay').addEventListener('click',function(){exportIcs('pay')});
 document.getElementById('icsWeek').addEventListener('click',function(){exportIcs('week')});
 document.getElementById('updateBtn').addEventListener('click',updateApp);
@@ -1481,7 +1534,7 @@ document.getElementById('txAll').addEventListener('change',function(e){txAll=e.t
 document.getElementById('pickFile').addEventListener('change',function(e){readImport(e.target.files[0]);e.target.value=''});
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){showTab(b.getAttribute('data-go'))})});
 S.month=curKey();lastCur=S.month;
-buildAll();showTab(meta().tab||'home');renderBackupNote();renderRepNote();initLock();
+buildAll();showTab(meta().tab||'home');setTabH();renderBackupNote();renderRepNote();initLock();
 setStatus(loaded?'Data tersimpan di HP ini':'');
 try{if(navigator.storage&&navigator.storage.persist) navigator.storage.persist()}catch(e){}
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function(){});
