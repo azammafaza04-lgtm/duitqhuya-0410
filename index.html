@@ -146,6 +146,26 @@ h1{font-size:1.5rem;white-space:nowrap}
 main>[data-tab]{display:flex;flex-direction:column;gap:14px}
 .kpis{grid-template-columns:repeat(2,1fr)}
 .tile.key{grid-column:1/-1}
+.note{min-height:44px;padding:0 4px 0 14px;font-size:13px;font-weight:500;border-radius:12px;flex-wrap:nowrap}
+.note .nx{flex:none;width:44px;height:44px;border:0;background:none;color:inherit;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;touch-action:manipulation}
+.note .nx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.note .btnrow{flex-wrap:nowrap}
+.status{margin:-6px 0 -4px}
+.kpis{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 16px;gap:10px 16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.kpis .tile{background:none;border:0;padding:0;border-radius:0}
+.kpis .tile .l{font-size:11px}
+.kpis .tile .v{font-size:1rem;margin-top:1px}
+.kpis .tile .s{display:none}
+.kpis .tile.keep .s{display:block;font-size:11px}
+.kpis .tile.key{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px;background:none}
+.kpis .tile.key.crit{background:none}
+.kpis .tile.key .v{font-size:1.15rem}
+.kpis .tile.key .s{display:block;flex-basis:100%;margin-top:0}
+.today .toprow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.today .side{text-align:right;font-size:12px;color:var(--muted);line-height:1.35;flex:none}
+.today .side b{display:block;font-size:14px;color:var(--fg);font-variant-numeric:tabular-nums}
+.today .side b.tcrit{color:var(--crit)}
+.today .v{font-size:1.9rem;white-space:nowrap}
 .rows{display:grid;gap:10px}
 .rowcard{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg)}
 .rowcard label{display:grid;gap:3px;font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);min-width:0}
@@ -262,10 +282,10 @@ input[type=search]{-webkit-appearance:none;appearance:none}
     <input type="month" id="month" class="vh" tabindex="-1" aria-hidden="true">
   </header>
   <div class="status" id="status" role="status"></div>
-  <div class="note" id="sampleNote" hidden><span>Angka di bawah adalah contoh. Ubah di tab Data, atau impor cadangan dari laptop.</span></div>
-  <div class="note warn" id="backupNote" hidden></div>
   <div class="note warn" id="dueNote" hidden></div>
   <div class="note" id="repNote" hidden></div>
+  <div class="note warn" id="backupNote" hidden></div>
+  <div class="note" id="sampleNote" hidden><span>Angka contoh. Ubah di tab Data atau impor cadangan.</span></div>
   <main>
     <div data-tab="home">
       <section class="panel today" id="todayBox" hidden></section>
@@ -342,7 +362,7 @@ input[type=search]{-webkit-appearance:none;appearance:none}
       </section>
       <section class="panel">
         <h2>Versi aplikasi</h2>
-        <p class="hint">Versi 10 · 2 Des 2026. Jika setelah mengunggah pembaruan ke GitHub tampilan masih lama, tekan tombol ini. Data Anda tidak terhapus.</p>
+        <p class="hint">Versi 11 · 2 Des 2026. Jika setelah mengunggah pembaruan ke GitHub tampilan masih lama, tekan tombol ini. Data Anda tidak terhapus.</p>
         <div><button class="btn" id="updateBtn" type="button">Perbarui aplikasi</button></div>
       </section>
       <p class="foot">Acuan rasio memakai kebiasaan umum perencana keuangan (cicilan maksimal 30% pendapatan, tabungan 20%, dana darurat 6 bulan kebutuhan). Sesuaikan dengan kondisi Anda. Bukan nasihat keuangan.</p>
@@ -448,6 +468,18 @@ function save(){
 }
 
 /* ---------- cadangan ---------- */
+var dismissed={};
+function renderNotes(){
+  ['dueNote','backupNote','sampleNote'].forEach(function(id){
+    var el=document.getElementById(id); if(!el||el.hidden) return;
+    var old=el.querySelector('.nx'); if(old) old.remove();
+    var txt=el.textContent.trim();
+    if(dismissed[id]===txt){el.hidden=true;return}
+    var b=h('button',{class:'nx',type:'button','aria-label':'Tutup pemberitahuan',onclick:function(){dismissed[id]=txt;el.hidden=true}});
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+    el.appendChild(b);
+  });
+}
 function renderBackupNote(){
   var el=document.getElementById('backupNote'), info=document.getElementById('backupInfo'), m=meta();
   var days=m.backupAt?Math.floor((Date.now()-m.backupAt)/864e5):null;
@@ -456,6 +488,7 @@ function renderBackupNote(){
   var need=!S.sample&&hasData&&(days===null||days>=7);
   el.hidden=!need;
   if(need) el.textContent=days===null?'Data belum pernah dicadangkan. Buka tab Data lalu ekspor cadangan.':'Sudah '+days+' hari sejak cadangan terakhir. Buka tab Data lalu ekspor cadangan.';
+  renderNotes();
 }
 async function shareFile(file){
   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:file.name})}
@@ -620,10 +653,10 @@ function renderKpis(c){
     ['Pendapatan',rp(c.inc),S.income.length+' sumber'+(c.extra?' + tambahan '+rp(c.extra):'')],
     ['Biaya tetap',rp(c.fixed),pc(c.inc?c.fixed/c.inc*100:0)+' dari pendapatan'],
     ['Cicilan hutang',rp(c.debt),pc(c.inc?c.debt/c.inc*100:0)+' dari pendapatan'],
-    ['Pengeluaran bulan ini',rp(c.spent),c.budget?'Anggaran '+rp(c.budget):'Belum ada anggaran'],
+    ['Belanja periode ini',rp(c.spent),c.budget?'Anggaran '+rp(c.budget):'Belum ada anggaran'],
     ['Setoran tabungan',rp(c.goals),S.goals.length+' tujuan']
   ].map(function(t){return h('div',{class:'tile'},h('div',{class:'l'},t[0]),h('div',{class:'v'},t[1]),h('div',{class:'s'},t[2]))});
-  if(c.carry) tiles.push(h('div',{class:'tile'},h('div',{class:'l'},'Saldo bawaan'),h('div',{class:'v'+(c.carry<0?' tcrit':'')},rp(c.carry)),h('div',{class:'s'},c.carry<0?'Minus dari periode sebelumnya':'Sisa dari periode sebelumnya')));
+  if(c.carry) tiles.push(h('div',{class:'tile keep'},h('div',{class:'l'},'Saldo bawaan'),h('div',{class:'v'+(c.carry<0?' tcrit':'')},rp(c.carry)),h('div',{class:'s'},c.carry<0?'Minus dari periode sebelumnya':'Sisa dari periode sebelumnya')));
   tiles.push(h('div',{class:'tile key '+(surplus?'':'crit')},h('div',{class:'l'},'Sisa bebas'),h('div',{class:'v '+(surplus?'good':'crit')},rp(c.free)),h('div',{class:'s'},surplus?'Surplus setelah semua alokasi':'Defisit. Kurangi pengeluaran atau setoran')));
   fill(document.getElementById('kpis'),tiles);
 }
@@ -885,9 +918,12 @@ function renderToday(c){
   var tone=c.spent>c.budget||remain<0?'crit':remain<allowance*0.25?'warn':'good';
   var big=remain>=0?rp(Math.floor(remain/1000)*1000):'−'+rp(Math.ceil(-remain/1000)*1000).replace('−','');
   var sub;
-  if(c.spent>c.budget) sub='Anggaran bulan ini sudah terlampaui '+rp(c.spent-c.budget)+'. Tahan pengeluaran sampai akhir bulan.';
-  else sub='Jatah hari ini '+rp(allowance)+' (sisa anggaran '+rp(before)+' untuk '+left+' hari). Sudah terpakai hari ini '+rp(spentToday)+'.';
-  fill(el,h('div',{class:'l'},remain<0?'Melebihi jatah hari ini':'Boleh dibelanjakan hari ini'),h('div',{class:'v '+tone},remain<0?rp(-remain):big),h('div',{class:'s'},sub));
+  if(c.spent>c.budget) sub='Anggaran periode ini sudah terlampaui '+rp(c.spent-c.budget)+'. Tahan pengeluaran sampai gajian.';
+  else sub='Jatah hari ini '+rp(allowance)+' \u00b7 terpakai '+rp(spentToday)+' \u00b7 '+left+' hari lagi';
+  fill(el,h('div',{class:'l'},remain<0?'Melebihi jatah hari ini':'Boleh dibelanjakan hari ini'),
+    h('div',{class:'toprow'},h('div',{class:'v '+tone},remain<0?rp(-remain):big),h('div',{class:'side'},'Sisa bebas',h('b',{class:c.free<0?'tcrit':''},rp(c.free)))),
+    track(c.budget?Math.min(100,c.spent/c.budget*100):0,tone),
+    h('div',{class:'s'},sub));
 }
 function monthKeys(end,n){
   var y=+end.slice(0,4), m=+end.slice(5,7)-1, out=[];
@@ -1173,6 +1209,7 @@ function renderDerived(){
   var c=calc();
   renderPeriodInfo();renderToday(c);renderKpis(c);renderHealth(c);renderAlloc(c);renderDue();renderBudget(c);renderDebtView();renderGoalView();renderTx(c);renderExtra(c);renderChips();renderHistory(c);renderPareto();
   document.getElementById('sampleNote').hidden=!S.sample;
+  renderNotes();
   document.querySelectorAll('[data-total]').forEach(function(td){
     var sec=SECTIONS.filter(function(s){return s.key===td.getAttribute('data-total')})[0];
     td.textContent=rp(sum(S[sec.key],sec.total));
@@ -1445,7 +1482,7 @@ document.getElementById('pickFile').addEventListener('change',function(e){readIm
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){showTab(b.getAttribute('data-go'))})});
 S.month=curKey();lastCur=S.month;
 buildAll();showTab(meta().tab||'home');renderBackupNote();renderRepNote();initLock();
-setStatus(loaded?'Data tersimpan di HP ini':'Angka contoh. Ubah di tab Data atau impor cadangan.');
+setStatus(loaded?'Data tersimpan di HP ini':'');
 try{if(navigator.storage&&navigator.storage.persist) navigator.storage.persist()}catch(e){}
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function(){});
 })();

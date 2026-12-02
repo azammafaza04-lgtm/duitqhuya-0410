@@ -77,3 +77,6 @@ LAPORAN, PARETO, DAN PENGINGAT (versi 8)
 TAMPILAN BARU TAHAP 1 (versi 10)
 - Pemilih periode berupa tombol: panah kiri/kanan pindah periode, ketuk tulisan tengah untuk kembali ke periode sekarang.
 - Tab Catat: nominal besar di paling atas, kategori berupa tombol pilihan, isi cepat satu baris yang digeser ke samping.
+
+TAMPILAN BARU TAHAP 2 (versi 11)
+- Ringkasan lebih padat: pemberitahuan jadi satu baris yang bisa ditutup (tombol x), kartu "boleh dibelanjakan hari ini" kini memuat sisa bebas dan bar pemakaian anggaran, angka kunci dirangkum dalam satu kartu.
