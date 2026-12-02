@@ -83,3 +83,7 @@ TAMPILAN BARU TAHAP 2 (versi 11)
 
 TAMPILAN BARU TAHAP 3 (versi 12)
 - Tombol + hijau mengambang di pojok kanan bawah (tab Ringkasan, Riwayat, Data). Ketuk untuk membuka lembar catat cepat dari bawah; setelah disimpan lembar menutup dan muncul pesan "Tersimpan". Di tab Catat tombol ini disembunyikan karena formnya sudah di atas.
+
+TAMPILAN BARU TAHAP 4 (versi 13)
+- Tab Data dibagi tiga kelompok: Keuangan (periode gajian, pendapatan, biaya tetap, tabungan, anggaran), Keamanan (PIN, cadangan, pengingat Kalender), Aplikasi (versi dan Perbarui aplikasi, hapus data).
+- Setiap bagian dilipat dengan ringkasan satu baris. Ketuk judulnya untuk membuka atau menutup. Kelompok dan bagian yang terakhir dibuka diingat.

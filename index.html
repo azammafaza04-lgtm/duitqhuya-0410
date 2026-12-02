@@ -232,6 +232,24 @@ body.kb .fab{display:none}
 .sheethead svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabh,76px) + 20px);background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:14px;font-weight:500;z-index:70;max-width:calc(100% - 32px);text-align:center}
 .sheet[hidden],.fab[hidden],.toast[hidden]{display:none!important}
+.dseg{display:flex;flex:none;background:var(--surface2);border-radius:12px;padding:4px;gap:4px}
+.dseg button{flex:1;height:40px;min-height:40px;border:0;border-radius:9px;background:none;color:var(--muted);font-weight:600;font-size:14px;cursor:pointer;touch-action:manipulation}
+.dseg button[aria-selected=true]{background:var(--surface);color:var(--accent);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+[data-grp]{display:flex;flex-direction:column;gap:10px;flex:none}
+[data-tab=data]>*{flex-shrink:0}
+[data-grp][hidden]{display:none!important}
+.panel.acc{padding:0;gap:0;overflow:hidden}
+.panel.acc>h2{margin:0}
+.acchead{width:100%;min-height:60px;border:0;background:none;display:flex;align-items:center;gap:12px;padding:0 16px;text-align:left;color:var(--fg);cursor:pointer;font:inherit;touch-action:manipulation}
+.acchead .t{flex:1;min-width:0}
+.acchead .t b{display:block;font-size:15px;font-weight:700;font-family:var(--font-head)}
+.acchead .t span{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.acchead svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.panel.acc.open{border-color:var(--accent)}
+.panel.acc.open .acchead{background:var(--accent-soft)}
+.panel.acc.open .acchead svg{transform:rotate(180deg)}
+.accbody{display:none;padding:14px 16px 16px;flex-direction:column;gap:14px}
+.panel.acc.open .accbody{display:flex}
 
 html,body,.lock,button,.btn,label,select,input{touch-action:manipulation}
 .pad button,.tabs button,.pad span{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -339,20 +357,28 @@ input[type=search]{-webkit-appearance:none;appearance:none}
       <div class="panel"><h2>Laporan periode</h2><p class="hint">Gambar ringkasan periode yang sedang dipilih: angka kunci, pareto, tren 6 periode, dan perbandingan kategori. Simpan ke Files atau Google Drive lewat menu bagikan.</p><div class="btnrow"><button class="btn primary" id="repBtn" type="button">Buat laporan</button></div><div id="repBox" style="margin-top:10px"></div></div>
     </div>
     <div data-tab="data" hidden>
-      <section class="panel">
+      <div class="dseg" id="dseg" role="tablist" aria-label="Kelompok pengaturan">
+        <button type="button" role="tab" data-g="keu" aria-selected="true">Keuangan</button>
+        <button type="button" role="tab" data-g="aman" aria-selected="false">Keamanan</button>
+        <button type="button" role="tab" data-g="app" aria-selected="false">Aplikasi</button>
+      </div>
+      <div data-grp="keu">
+      <section class="panel" id="panel-periode">
         <h2>Periode gajian</h2>
         <p class="hint">Satu periode dihitung dari tanggal gajian sampai sehari sebelum gajian berikutnya. Belanja setelah gajian otomatis masuk periode berikutnya. Isi 31 untuk akhir bulan; bulan yang lebih pendek memakai hari terakhirnya. Sisa atau minus periode sebelumnya otomatis terbawa ke periode baru.</p>
         <label class="lab" for="payday">Tanggal gajian<input type="number" id="payday" class="in r" min="1" max="31" inputmode="numeric"></label>
         <label class="lab" for="openBal">Saldo awal (Rp), boleh dikosongkan<input type="text" id="openBal" class="in r" inputmode="numeric"></label>
         <div class="note2" id="periodInfo" style="color:var(--muted)"></div>
       </section>
-      <div id="editors" style="display:flex;flex-direction:column;gap:14px"></div>
-      <section class="panel">
+      <div id="editors" style="display:flex;flex-direction:column;gap:10px"></div>
+      </div>
+      <div data-grp="aman" hidden>
+      <section class="panel" id="panel-pin">
         <h2>Kunci PIN</h2>
         <p class="hint">Mengunci DuitQhu dengan 6 angka. Ini menahan orang yang memegang HP Anda saat sedang terbuka. Tetap aktifkan kode sandi iPhone, dan simpan file cadangan di tempat aman karena file itu tidak terkunci PIN.</p>
         <div id="pinBox" style="display:grid;gap:12px"></div>
       </section>
-      <section class="panel">
+      <section class="panel" id="panel-backup">
         <h2>Cadangan data</h2>
         <p class="hint">Data hanya ada di HP ini. Ekspor cadangan secara rutin, lalu simpan ke Files, iCloud Drive, atau kirim ke laptop lewat AirDrop. File yang sama bisa diimpor kembali ke HP atau ke dashboard di laptop.</p>
         <div class="note2" id="backupInfo" style="color:var(--muted)"></div>
@@ -364,22 +390,25 @@ input[type=search]{-webkit-appearance:none;appearance:none}
         </div>
         <div id="importBox"></div>
       </section>
-      <section class="panel">
+      <section class="panel" id="panel-cal">
         <h2>Pengingat Kalender</h2>
         <p class="hint">Notifikasi datang dari Kalender iPhone, jadi tetap bunyi meski DuitQhu tertutup. Setelah menu bagikan muncul, pilih Simpan ke Files, buka file itu di Files, lalu ketuk Tambahkan Semua. Pengingat gajian dibuat 24 bulan ke depan, pukul 09.00 di tanggal gajian (bulan yang lebih pendek memakai hari terakhirnya). Jika tanggal gajian diubah, buat ulang dan hapus acara lama di Kalender.</p>
         <div class="btnrow"><button class="btn primary" id="icsPay" type="button">Pengingat gajian</button><button class="btn" id="icsWeek" type="button">Pengingat cadangan mingguan</button></div>
       </section>
-      <section class="panel">
+      </div>
+      <div data-grp="app" hidden>
+      <section class="panel" id="panel-version">
+        <h2>Versi aplikasi</h2>
+        <p class="hint">Versi 13 · 2 Des 2026. Jika setelah mengunggah pembaruan ke GitHub tampilan masih lama, tekan tombol ini. Data Anda tidak terhapus.</p>
+        <div><button class="btn" id="updateBtn" type="button">Perbarui aplikasi</button></div>
+      </section>
+      <section class="panel" id="panel-clear">
         <h2>Hapus data</h2>
         <p class="hint">Menghapus semua isi di HP ini. Ekspor cadangan dulu bila ragu.</p>
         <div><button class="btn" id="clear" type="button">Kosongkan semua data</button></div>
       </section>
-      <section class="panel">
-        <h2>Versi aplikasi</h2>
-        <p class="hint">Versi 12 · 2 Des 2026. Jika setelah mengunggah pembaruan ke GitHub tampilan masih lama, tekan tombol ini. Data Anda tidak terhapus.</p>
-        <div><button class="btn" id="updateBtn" type="button">Perbarui aplikasi</button></div>
-      </section>
       <p class="foot">Acuan rasio memakai kebiasaan umum perencana keuangan (cicilan maksimal 30% pendapatan, tabungan 20%, dana darurat 6 bulan kebutuhan). Sesuaikan dengan kondisi Anda. Bukan nasihat keuangan.</p>
+      </div>
     </div>
   </main>
 </div></div>
@@ -512,7 +541,7 @@ function renderBackupNote(){
   var need=!S.sample&&hasData&&(days===null||days>=7);
   el.hidden=!need;
   if(need) el.textContent=days===null?'Data belum pernah dicadangkan. Buka tab Data lalu ekspor cadangan.':'Sudah '+days+' hari sejak cadangan terakhir. Buka tab Data lalu ekspor cadangan.';
-  renderNotes();
+  renderNotes();renderAccSummaries();
 }
 async function shareFile(file){
   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:file.name})}
@@ -882,6 +911,52 @@ function fmtShort(n){
   if(n>=1e6) return (n/1e6).toFixed(n>=1e7?0:1).replace('.',',')+'jt';
   if(n>=1e3) return Math.round(n/1e3)+'rb';
   return String(n);
+}
+/* ---------- tab Data: kelompok dan bagian yang bisa dilipat ---------- */
+var VERSION_TXT='Versi 13 \u00b7 2 Des 2026', accOpen={};
+function enhanceAcc(sec,id){
+  if(!sec||sec.classList.contains('acc')) return;
+  var h2=sec.querySelector('h2'); if(!h2) return;
+  var title=h2.textContent, body=document.createElement('div'); body.className='accbody';
+  while(h2.nextSibling) body.appendChild(h2.nextSibling);
+  var chev=document.createElement('span'); chev.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  var open=accOpen[id]===true;
+  var head=h('button',{type:'button',class:'acchead','aria-expanded':open?'true':'false',onclick:function(){
+    var o=!sec.classList.contains('open'); sec.classList.toggle('open',o); head.setAttribute('aria-expanded',o?'true':'false');
+    accOpen[id]=o; setMeta({acc:accOpen});
+  }},h('div',{class:'t'},h('b',null,title),h('span',{class:'accsum','data-acc':id})),chev.firstChild);
+  h2.textContent=''; h2.appendChild(head);
+  sec.appendChild(body); sec.classList.add('acc'); if(open) sec.classList.add('open');
+  renderAccSummaries();
+}
+function renderAccSummaries(){
+  var m=meta(), cfg0=null; try{cfg0=readCfg()}catch(e){}
+  var t={
+    periode:'Tanggal '+payday()+' \u00b7 saldo awal '+rp(+S.openBal||0),
+    income:S.income.length+' sumber \u00b7 '+rp(sum(S.income,'amount')),
+    fixed:S.fixed.length+' item \u00b7 '+rp(sum(S.fixed,'amount')),
+    goals:S.goals.length+' tujuan \u00b7 setoran '+rp(sum(S.goals,'monthly'))+' per periode',
+    budgets:S.budgets.length+' kategori \u00b7 '+rp(sum(S.budgets,'budget')),
+    pin:cfg0?'Aktif':'Belum aktif',
+    backup:m.backupAt?'Terakhir '+new Date(m.backupAt).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'Belum pernah dicadangkan',
+    cal:'Gajian dan cadangan mingguan',
+    clear:'Hapus semua isi di HP ini',
+    version:VERSION_TXT
+  };
+  document.querySelectorAll('[data-acc]').forEach(function(el){var k=el.getAttribute('data-acc'); if(t[k]!==undefined) el.textContent=t[k]});
+}
+function showGroup(g){
+  if(['keu','aman','app'].indexOf(g)<0) g='keu';
+  document.querySelectorAll('[data-grp]').forEach(function(el){el.hidden=el.getAttribute('data-grp')!==g});
+  document.querySelectorAll('#dseg button').forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-g')===g?'true':'false')});
+  setMeta({dgrp:g});
+}
+function initAcc(){
+  accOpen=Object.assign({periode:true,version:true},meta().acc||{});
+  ['periode','pin','backup','cal','clear','version'].forEach(function(id){enhanceAcc(document.getElementById('panel-'+id),id)});
+  SECTIONS.forEach(function(sec){enhanceAcc(document.getElementById('panel-'+sec.key),sec.key)});
+  document.querySelectorAll('#dseg button').forEach(function(b){b.addEventListener('click',function(){showGroup(b.getAttribute('data-g'))})});
+  showGroup(meta().dgrp||'keu');
 }
 /* ---------- tombol + dan lembar catat cepat ---------- */
 var sheetOpen=false, toastT=0;
@@ -1256,7 +1331,7 @@ function renderDerived(){
   var c=calc();
   renderPeriodInfo();renderToday(c);renderKpis(c);renderHealth(c);renderAlloc(c);renderDue();renderBudget(c);renderDebtView();renderGoalView();renderTx(c);renderExtra(c);renderChips();renderHistory(c);renderPareto();
   document.getElementById('sampleNote').hidden=!S.sample;
-  renderNotes();
+  renderNotes();renderAccSummaries();
   document.querySelectorAll('[data-total]').forEach(function(td){
     var sec=SECTIONS.filter(function(s){return s.key===td.getAttribute('data-total')})[0];
     td.textContent=rp(sum(S[sec.key],sec.total));
@@ -1292,6 +1367,7 @@ function buildEditors(){
       h('div',{class:'addrow'},add,h('span',{class:'tot'},'Total ',h('strong',{class:'num','data-total':sec.key}))),
       sec.viewId?h('div',{id:sec.viewId}):null);
   }));
+  if(root.__accReady) SECTIONS.forEach(function(sec){enhanceAcc(document.getElementById('panel-'+sec.key),sec.key)});
 }
 var lastCat='';
 function buildTxForm(){
@@ -1462,6 +1538,7 @@ function startOff(){
   openPad('verify','Masukkan PIN untuk mematikan','',closePad);
 }
 function renderPinPanel(){
+  renderAccSummaries();
   var box=$('pinBox');
   if(!HAS_CRYPTO){fill(box,h('div',{class:'empty'},'Peramban ini tidak mendukung kunci PIN. Buka aplikasi lewat alamat HTTPS.'));return}
   if(!cfg){fill(box,h('div',{style:'color:var(--muted)'},'PIN belum aktif.'),h('div',{class:'btnrow'},h('button',{class:'btn primary',type:'button',onclick:startNew},'Aktifkan PIN')));return}
@@ -1534,7 +1611,7 @@ document.getElementById('txAll').addEventListener('change',function(e){txAll=e.t
 document.getElementById('pickFile').addEventListener('change',function(e){readImport(e.target.files[0]);e.target.value=''});
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){showTab(b.getAttribute('data-go'))})});
 S.month=curKey();lastCur=S.month;
-buildAll();showTab(meta().tab||'home');setTabH();renderBackupNote();renderRepNote();initLock();
+buildAll();initAcc();document.getElementById('editors').__accReady=true;showTab(meta().tab||'home');setTabH();renderBackupNote();renderRepNote();initLock();
 setStatus(loaded?'Data tersimpan di HP ini':'');
 try{if(navigator.storage&&navigator.storage.persist) navigator.storage.persist()}catch(e){}
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function(){});
