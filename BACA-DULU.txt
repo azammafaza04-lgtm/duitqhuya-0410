@@ -87,3 +87,7 @@ TAMPILAN BARU TAHAP 3 (versi 12)
 TAMPILAN BARU TAHAP 4 (versi 13)
 - Tab Data dibagi tiga kelompok: Keuangan (periode gajian, pendapatan, biaya tetap, tabungan, anggaran), Keamanan (PIN, cadangan, pengingat Kalender), Aplikasi (versi dan Perbarui aplikasi, hapus data).
 - Setiap bagian dilipat dengan ringkasan satu baris. Ketuk judulnya untuk membuka atau menutup. Kelompok dan bagian yang terakhir dibuka diingat.
+
+TAMPILAN BARU TAHAP 5 (versi 14)
+- Pola "ringkasan satu baris, ketuk untuk buka" kini juga dipakai di tab Ringkasan (Tagihan, Tujuan tabungan, Kesehatan keuangan, Ke mana uang pergi) dan Riwayat (grafik, pareto, perbandingan, ringkasan per periode, laporan).
+- Yang terbuka bawaannya: Tagihan di Ringkasan, serta grafik dan pareto di Riwayat. Pilihanmu diingat.

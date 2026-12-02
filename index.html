@@ -322,10 +322,10 @@ input[type=search]{-webkit-appearance:none;appearance:none}
     <div data-tab="home">
       <section class="panel today" id="todayBox" hidden></section>
       <section class="kpis" id="kpis" aria-label="Ringkasan bulan ini"></section>
-      <div class="panel"><h2 id="dueTitle">Tagihan</h2><div id="due"></div></div>
-      <div class="panel"><h2>Tujuan tabungan</h2><div id="goalsHome"></div></div>
-      <div class="panel"><h2>Kesehatan keuangan</h2><div class="meters" id="health"></div></div>
-      <div class="panel"><h2>Ke mana uang bulan ini pergi</h2><div id="alloc" style="display:grid;gap:14px"></div></div>
+      <div class="panel" id="panel-due"><h2 id="dueTitle">Tagihan</h2><div id="due"></div></div>
+      <div class="panel" id="panel-hgoals"><h2>Tujuan tabungan</h2><div id="goalsHome"></div></div>
+      <div class="panel" id="panel-health"><h2>Kesehatan keuangan</h2><div class="meters" id="health"></div></div>
+      <div class="panel" id="panel-alloc"><h2>Ke mana uang periode ini pergi</h2><div id="alloc" style="display:grid;gap:14px"></div></div>
     </div>
     <div data-tab="log" hidden>
       <section class="panel" id="txPanel">
@@ -350,11 +350,11 @@ input[type=search]{-webkit-appearance:none;appearance:none}
       </section>
     </div>
     <div data-tab="hist" hidden>
-      <div class="panel"><h2>Pengeluaran 6 bulan terakhir</h2><div id="histChart"></div></div>
-      <div class="panel"><h2 id="parTitle">Pareto pengeluaran</h2><div id="pareto"></div></div>
-      <div class="panel"><h2 id="cmpTitle">Dibanding bulan lalu</h2><div id="catCompare"></div></div>
-      <div class="panel"><h2>Ringkasan per bulan</h2><div id="histTable"></div><p class="hint">Pendapatan tetap dan biaya tetap dianggap sama setiap periode. Saldo akhir = saldo bawaan + pendapatan + pemasukan tambahan − biaya tetap − pengeluaran − setoran tabungan bulanan, lalu dibawa ke periode berikutnya.</p></div>
-      <div class="panel"><h2>Laporan periode</h2><p class="hint">Gambar ringkasan periode yang sedang dipilih: angka kunci, pareto, tren 6 periode, dan perbandingan kategori. Simpan ke Files atau Google Drive lewat menu bagikan.</p><div class="btnrow"><button class="btn primary" id="repBtn" type="button">Buat laporan</button></div><div id="repBox" style="margin-top:10px"></div></div>
+      <div class="panel" id="panel-hchart"><h2>Pengeluaran 6 periode terakhir</h2><div id="histChart"></div></div>
+      <div class="panel" id="panel-pareto"><h2 id="parTitle">Pareto pengeluaran</h2><div id="pareto"></div></div>
+      <div class="panel" id="panel-cmp"><h2 id="cmpTitle">Dibanding bulan lalu</h2><div id="catCompare"></div></div>
+      <div class="panel" id="panel-htable"><h2>Ringkasan per periode</h2><div id="histTable"></div><p class="hint">Pendapatan tetap dan biaya tetap dianggap sama setiap periode. Saldo akhir = saldo bawaan + pendapatan + pemasukan tambahan − biaya tetap − pengeluaran − setoran tabungan bulanan, lalu dibawa ke periode berikutnya.</p></div>
+      <div class="panel" id="panel-report"><h2>Laporan periode</h2><p class="hint">Gambar ringkasan periode yang sedang dipilih: angka kunci, pareto, tren 6 periode, dan perbandingan kategori. Simpan ke Files atau Google Drive lewat menu bagikan.</p><div class="btnrow"><button class="btn primary" id="repBtn" type="button">Buat laporan</button></div><div id="repBox" style="margin-top:10px"></div></div>
     </div>
     <div data-tab="data" hidden>
       <div class="dseg" id="dseg" role="tablist" aria-label="Kelompok pengaturan">
@@ -399,7 +399,7 @@ input[type=search]{-webkit-appearance:none;appearance:none}
       <div data-grp="app" hidden>
       <section class="panel" id="panel-version">
         <h2>Versi aplikasi</h2>
-        <p class="hint">Versi 13 · 2 Des 2026. Jika setelah mengunggah pembaruan ke GitHub tampilan masih lama, tekan tombol ini. Data Anda tidak terhapus.</p>
+        <p class="hint">Versi 14 · 2 Des 2026. Jika setelah mengunggah pembaruan ke GitHub tampilan masih lama, tekan tombol ini. Data Anda tidak terhapus.</p>
         <div><button class="btn" id="updateBtn" type="button">Perbarui aplikasi</button></div>
       </section>
       <section class="panel" id="panel-clear">
@@ -913,18 +913,19 @@ function fmtShort(n){
   return String(n);
 }
 /* ---------- tab Data: kelompok dan bagian yang bisa dilipat ---------- */
-var VERSION_TXT='Versi 13 \u00b7 2 Des 2026', accOpen={};
+var VERSION_TXT='Versi 14 \u00b7 2 Des 2026', accOpen={};
 function enhanceAcc(sec,id){
   if(!sec||sec.classList.contains('acc')) return;
   var h2=sec.querySelector('h2'); if(!h2) return;
-  var title=h2.textContent, body=document.createElement('div'); body.className='accbody';
+  var title=h2.textContent, hid=h2.id, body=document.createElement('div'); body.className='accbody';
+  if(hid) h2.removeAttribute('id');
   while(h2.nextSibling) body.appendChild(h2.nextSibling);
   var chev=document.createElement('span'); chev.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   var open=accOpen[id]===true;
   var head=h('button',{type:'button',class:'acchead','aria-expanded':open?'true':'false',onclick:function(){
     var o=!sec.classList.contains('open'); sec.classList.toggle('open',o); head.setAttribute('aria-expanded',o?'true':'false');
     accOpen[id]=o; setMeta({acc:accOpen});
-  }},h('div',{class:'t'},h('b',null,title),h('span',{class:'accsum','data-acc':id})),chev.firstChild);
+  }},h('div',{class:'t'},h('b',hid?{id:hid}:null,title),h('span',{class:'accsum','data-acc':id})),chev.firstChild);
   h2.textContent=''; h2.appendChild(head);
   sec.appendChild(body); sec.classList.add('acc'); if(open) sec.classList.add('open');
   renderAccSummaries();
@@ -940,6 +941,15 @@ function renderAccSummaries(){
     pin:cfg0?'Aktif':'Belum aktif',
     backup:m.backupAt?'Terakhir '+new Date(m.backupAt).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'Belum pernah dicadangkan',
     cal:'Gajian dan cadangan mingguan',
+    due:S.fixed.filter(function(f){return isPaid(f.id)}).length+' dari '+S.fixed.length+' lunas',
+    hgoals:S.goals.length+' tujuan \u00b7 terkumpul '+rp(sum(S.goals,'saved'))+' dari '+rp(sum(S.goals,'target')),
+    health:(function(){var n=document.querySelectorAll('#health .pill.warn,#health .pill.crit').length;return n?n+' perlu perhatian':'Semua indikator baik'})(),
+    alloc:'Dari pendapatan '+rp(sum(S.income,'amount')),
+    hchart:'6 periode terakhir',
+    pareto:(function(){var p=paretoList(S.month);return p.items.length?'Terbesar: '+p.items[0].name+' '+Math.round(p.items[0].pct)+'%':'Belum ada pengeluaran'})(),
+    cmp:'Per kategori dibanding '+monthName(prevKey(S.month)),
+    htable:'Pendapatan, belanja, dan saldo akhir',
+    report:'Gambar ringkasan untuk Drive',
     clear:'Hapus semua isi di HP ini',
     version:VERSION_TXT
   };
@@ -952,8 +962,8 @@ function showGroup(g){
   setMeta({dgrp:g});
 }
 function initAcc(){
-  accOpen=Object.assign({periode:true,version:true},meta().acc||{});
-  ['periode','pin','backup','cal','clear','version'].forEach(function(id){enhanceAcc(document.getElementById('panel-'+id),id)});
+  accOpen=Object.assign({periode:true,version:true,due:true,hchart:true,pareto:true},meta().acc||{});
+  ['periode','pin','backup','cal','clear','version','due','hgoals','health','alloc','hchart','pareto','cmp','htable','report'].forEach(function(id){enhanceAcc(document.getElementById('panel-'+id),id)});
   SECTIONS.forEach(function(sec){enhanceAcc(document.getElementById('panel-'+sec.key),sec.key)});
   document.querySelectorAll('#dseg button').forEach(function(b){b.addEventListener('click',function(){showGroup(b.getAttribute('data-g'))})});
   showGroup(meta().dgrp||'keu');
