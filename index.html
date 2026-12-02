@@ -318,7 +318,7 @@ input[type=search]{-webkit-appearance:none;appearance:none}
       </section>
       <section class="panel">
         <h2>Versi aplikasi</h2>
-        <p class="hint">Versi 8 · 2 Des 2026. Jika setelah mengunggah pembaruan ke GitHub tampilan masih lama, tekan tombol ini. Data Anda tidak terhapus.</p>
+        <p class="hint">Versi 9 · 2 Des 2026. Jika setelah mengunggah pembaruan ke GitHub tampilan masih lama, tekan tombol ini. Data Anda tidak terhapus.</p>
         <div><button class="btn" id="updateBtn" type="button">Perbarui aplikasi</button></div>
       </section>
       <p class="foot">Acuan rasio memakai kebiasaan umum perencana keuangan (cicilan maksimal 30% pendapatan, tabungan 20%, dana darurat 6 bulan kebutuhan). Sesuaikan dengan kondisi Anda. Bukan nasihat keuangan.</p>
@@ -364,6 +364,7 @@ function h(tag,props){
 function fill(el){el.replaceChildren.apply(el,Array.prototype.slice.call(arguments,1).flat().filter(function(x){return x!=null&&x!==false}))}
 
 var DEBT_CAT='Cicilan hutang';
+var OTHER='Lain-lain';
 var CATS_FIXED=['Rumah','Utilitas','Transportasi','Asuransi','Langganan','Keluarga','Pendidikan',DEBT_CAT,'Lainnya'];
 var SECTIONS=[
  {key:'income',title:'Pendapatan',hint:'Semua uang masuk per bulan. Pakai rata-rata untuk yang tidak tetap.',total:'amount',
@@ -692,7 +693,7 @@ function renderBudget(c){
   });
   var known=S.budgets.map(function(b){return b.name});
   var other=sum(c.tx.filter(function(t){return known.indexOf(t.cat)<0}),'amount');
-  if(other>0) rows.push({n:'Tanpa kategori',b:0,s:other});
+  if(other>0) rows.push({n:'Lain-lain (tanpa anggaran)',b:0,s:other});
   if(!rows.length){fill(el,h('div',{class:'empty'},'Tambahkan kategori anggaran di bagian bawah.'));return}
   fill(el,h('div',{class:'bars'},rows.map(function(r){
     var ratio=r.b?r.s/r.b*100:(r.s?101:0);
@@ -759,7 +760,7 @@ function renderGoalView(){renderGoalCards(document.getElementById('goalView'));r
 function catOptions(current){
   var names=S.budgets.map(function(b){return b.name});
   if(current&&names.indexOf(current)<0) names.push(current);
-  if(!names.length) names=['Lainnya'];
+  if(names.indexOf(OTHER)<0) names.push(OTHER);
   return names;
 }
 function renderTx(c){
@@ -1181,7 +1182,7 @@ function buildTxForm(){
   var d=S.month===curKey()?todayStr():ds(pStart(S.month));
   var date=h('input',{type:'date',id:'txDate',class:'in',value:d,min:ds(pStart(S.month)),max:ds(pEnd(S.month))});
   var cats=S.budgets.map(function(b){return b.name});
-  if(!cats.length) cats=['Lainnya'];
+  if(cats.indexOf(OTHER)<0) cats.push(OTHER);
   var cat=h('select',{id:'txCat'},cats.map(function(o){return h('option',{value:o},o)}));
   var note=h('input',{type:'text',id:'txNote',class:'in',placeholder:'Contoh: makan siang'});
   var amt=h('input',{type:'text',id:'txAmt',inputmode:'numeric',class:'in r',placeholder:'0',onfocus:function(e){e.target.select()}});
