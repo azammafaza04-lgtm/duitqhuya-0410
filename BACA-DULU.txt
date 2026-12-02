@@ -64,3 +64,12 @@ PERIODE GAJIAN DAN SALDO BAWAAN (baru)
 - Periode sebelum catatan pertama ditampilkan "-" di Riwayat.
 - Pemasukan dan biaya tetap dianggap sama tiap periode.
 - Tombol "Perbarui aplikasi" di tab Data memuat versi terbaru tanpa menghapus data.
+
+LAPORAN, PARETO, DAN PENGINGAT (versi 8)
+- Tab Riwayat: diagram pareto pengeluaran (kategori terbesar dan persen kumulatif) untuk periode terpilih.
+- Tab Riwayat > Buat laporan: gambar PNG berisi angka kunci, pareto, tren 6 periode, dan perbandingan kategori.
+  Ketuk "Simpan ke Files / Drive", lalu pilih Google Drive atau Files.
+- Banner "Laporan periode ... sudah siap" muncul saat aplikasi dibuka setelah periode berganti. Ketuk "Lihat laporan".
+- Tab Data > Pengingat Kalender: buat file pengingat gajian (24 bulan, pukul 09.00 di tanggal gajian) atau cadangan mingguan (Minggu 19.00).
+  Pilih Simpan ke Files, buka file itu di Files, lalu ketuk Tambahkan Semua. Notifikasi datang dari Kalender iPhone.
+- Bila tanggal gajian diubah, buat ulang pengingat gajian dan hapus acara lama di Kalender.
