@@ -73,3 +73,7 @@ LAPORAN, PARETO, DAN PENGINGAT (versi 8)
 - Tab Data > Pengingat Kalender: buat file pengingat gajian (24 bulan, pukul 09.00 di tanggal gajian) atau cadangan mingguan (Minggu 19.00).
   Pilih Simpan ke Files, buka file itu di Files, lalu ketuk Tambahkan Semua. Notifikasi datang dari Kalender iPhone.
 - Bila tanggal gajian diubah, buat ulang pengingat gajian dan hapus acara lama di Kalender.
+
+TAMPILAN BARU TAHAP 1 (versi 10)
+- Pemilih periode berupa tombol: panah kiri/kanan pindah periode, ketuk tulisan tengah untuk kembali ke periode sekarang.
+- Tab Catat: nominal besar di paling atas, kategori berupa tombol pilihan, isi cepat satu baris yang digeser ke samping.
