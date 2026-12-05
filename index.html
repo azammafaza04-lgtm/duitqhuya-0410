@@ -231,6 +231,39 @@ body.kb .fab{display:none}
 .sheethead button{width:44px;height:44px;margin-right:-10px;border:0;background:none;color:var(--muted);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .sheethead svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabh,76px) + 20px);background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:14px;font-weight:500;z-index:70;max-width:calc(100% - 32px);text-align:center}
+#cek{z-index:62}
+.ckpills{gap:6px;flex-wrap:nowrap}.ckpills button{padding:0 10px!important;font-size:13px;flex:1 1 auto;white-space:nowrap}
+.cknum .n{max-width:110px;margin-right:auto}.cknum .b{margin-left:8px}
+.cekbtn{background:var(--surface);color:var(--accent);border-color:var(--accent)!important;font-weight:700}
+.ckl{font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:600}
+.ckamt{display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--accent);padding-bottom:4px}
+.ckamt span{font-size:20px;font-weight:600;color:var(--muted)}
+.ckamt input{flex:1;min-width:0;border:0;background:none;outline:none;padding:0;font-size:34px;font-weight:700;color:var(--fg);font-family:inherit}
+.ckrow{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;border:1px solid var(--line);border-radius:12px;padding:6px 14px;background:var(--surface);cursor:pointer;text-align:left;touch-action:manipulation}
+.ckrow b{display:block;font-size:15px}.ckrow small{display:block;color:var(--muted);font-size:12px}
+.ckswitch{flex:none;width:50px;height:30px;border-radius:15px;background:var(--line);position:relative;transition:background .15s}
+.ckswitch i{position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:13px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s}
+.ckrow[aria-checked=true] .ckswitch{background:var(--accent)}
+.ckrow[aria-checked=true] .ckswitch i{left:22px}
+#cekBody{display:grid;gap:14px}
+.ckhint{color:var(--muted);font-size:13px;line-height:1.45}
+.ckres{display:grid;gap:12px}
+.ckverd{display:flex;gap:12px;align-items:flex-start;border-radius:16px;padding:14px 16px}
+.ckverd .ic{flex:none;margin-top:2px;font-size:26px;line-height:1;font-weight:700}
+.ckverd .w{font-family:var(--font-head);font-size:24px;font-weight:700;line-height:1.15}
+.ckverd .why{font-size:14px;line-height:1.4;margin-top:4px}
+.ckverd.ok{background:var(--good-bg);color:var(--good)}.ckverd.warn{background:var(--warn-bg);color:var(--warn)}.ckverd.stop{background:var(--crit-bg);color:var(--crit)}
+.cknums{border:1px solid var(--line);border-radius:16px;padding:2px 14px}
+.cknum{display:flex;align-items:center;gap:8px;min-height:44px;border-bottom:1px solid var(--line);font-size:13px}
+.cknum:last-child{border-bottom:0}
+.cknum .n{flex:1;color:var(--muted)}.cknum .a{color:var(--muted)}.cknum .b{font-weight:700;font-size:15px;min-width:90px;text-align:right}
+.cknum .b.bad{color:var(--crit)}
+.cktip{background:var(--surface2);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45}
+.ckact{display:grid;gap:8px}
+.ckact .btn{min-height:50px;font-size:15px;font-weight:700;border-radius:14px}
+.ckact .btn.primary{min-height:52px;font-size:16px}
+.ckact .btn.alt{color:var(--accent);border-color:var(--accent)}
+.ckact .btn.quiet{border:0;background:none;color:var(--muted);font-weight:600}
 .sheet[hidden],.fab[hidden],.toast[hidden]{display:none!important}
 .dseg{display:flex;flex:none;background:var(--surface2);border-radius:12px;padding:4px;gap:4px}
 .dseg button{flex:1;height:40px;min-height:40px;border:0;border-radius:9px;background:none;color:var(--muted);font-weight:600;font-size:14px;cursor:pointer;touch-action:manipulation}
@@ -421,6 +454,14 @@ input[type=search]{-webkit-appearance:none;appearance:none}
     <div id="sheetBody"></div>
   </section>
 </div>
+<div class="sheet" id="cek" hidden>
+  <div class="sheetbg" id="cekBg"></div>
+  <section class="sheetbox" role="dialog" aria-modal="true" aria-labelledby="cekTitle">
+    <div class="grab"></div>
+    <div class="sheethead"><h2 id="cekTitle">Cek dulu sebelum beli</h2><button type="button" id="cekClose" aria-label="Tutup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div id="cekBody"></div>
+  </section>
+</div>
 <div class="toast" id="toast" role="status" hidden></div>
 <nav class="tabs" aria-label="Menu utama">
     <button type="button" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Ringkasan</button>
@@ -601,6 +642,7 @@ function showTab(n){
   var sc=document.getElementById('scroller');if(sc) sc.scrollTop=0;setMeta({tab:n});
   var fb=document.getElementById('fab'); if(fb) fb.hidden=(n==='log');
   if(sheetOpen) closeSheet();
+  if(cekOpen) closeCek();
 }
 
 /* ---------- hitungan ---------- */
@@ -913,7 +955,7 @@ function fmtShort(n){
   return String(n);
 }
 /* ---------- tab Data: kelompok dan bagian yang bisa dilipat ---------- */
-var VERSION_TXT='Versi 14 \u00b7 2 Des 2026', accOpen={};
+var VERSION_TXT='Versi 15 \u00b7 5 Des 2026', accOpen={};
 function enhanceAcc(sec,id){
   if(!sec||sec.classList.contains('acc')) return;
   var h2=sec.querySelector('h2'); if(!h2) return;
@@ -987,6 +1029,113 @@ function closeSheet(){
 function showToast(t){
   var el=document.getElementById('toast'); el.textContent=t; el.hidden=false;
   clearTimeout(toastT); toastT=setTimeout(function(){el.hidden=true},2800);
+}
+
+/* ---------- cek dulu sebelum beli ---------- */
+var cekOpen=false, CEK_WHY=['Kondangan','Darurat','Kebutuhan','Keinginan'], cekSt={amt:0,why:'Keinginan',defer:true};
+function cekCalc(amount,why,defer){
+  var c=calc(), now=new Date();
+  var left=Math.max(1,Math.round((pEnd(S.month)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5)+1);
+  var unpaid=S.fixed.filter(function(f){return !isPaid(f.id)});
+  var free=c.free, after=free-amount;
+  var postpone=!!defer&&why!=='Darurat';
+  var lim=(why==='Keinginan'&&defer)?0.3:0.5, v='ok';
+  if(after<0) v=postpone?'stop':'warn';
+  else if(amount>free*lim) v='warn';
+  return {c:c,left:left,unpaid:unpaid,unpaidSum:sum(unpaid,'amount'),free:free,after:after,v:v,postpone:postpone,pct:free>0?Math.round(amount/free*100):0};
+}
+function cekWhy(r,amount){
+  if(r.v==='stop') return 'Sisa bebas jadi minus '+rp(-r.after)+(r.unpaidSum?', dan tagihan sebelum gajian jadi tidak tertutup.':'.');
+  if(r.v==='warn'&&r.after<0) return 'Tidak bisa ditunda, tapi sisa bebas jadi minus '+rp(-r.after)+'.';
+  if(r.v==='warn') return 'Memakai '+r.pct+'% sisa bebasmu, padahal gajian masih '+r.left+' hari lagi.';
+  return 'Sisa bebas masih longgar setelah ini.';
+}
+function cekTip(r,amount,why){
+  if(r.v==='stop') return 'Geser ke periode depan, atau pakai dana yang memang disiapkan untuk keinginan. Jangan dari jatah tagihan.';
+  if(r.v==='warn'&&r.after<0) return (why==='Kondangan'?'Kondangan bisa disesuaikan dengan kedekatan, amplop lebih kecil tetap sopan. ':'')+'Kalau tetap harus keluar, kurangi jatah harian atau geser setoran tabungan periode ini.';
+  if(r.v==='warn') return r.postpone?'Kalau bisa digeser ke periode depan, sisa bebas tetap utuh. Atau cari yang lebih murah, kisaran '+rp(Math.round(amount/2/50000)*50000||50000)+'.':'Tidak bisa ditunda, jadi atur jatah harian beberapa hari ke depan supaya sisa bebas tidak habis.';
+  return 'Aman. Setelah ini jatah harianmu sekitar '+rp(Math.max(0,r.after)/r.left)+'.';
+}
+function cekSummary(r,amount,why){
+  var c=r.c, lines=[];
+  lines.push('Aku mau konsultasi pengeluaran mendadak.');
+  lines.push('Rencana: '+rp(amount)+' untuk '+why+(r.postpone?' (bisa ditunda)':' (tidak bisa ditunda)')+'.');
+  lines.push('Periode: '+fmtRange(S.month)+', sisa '+r.left+' hari.');
+  lines.push('Sisa bebas sekarang '+rp(r.free)+', setelah belanja '+rp(r.after)+'.');
+  lines.push('Pendapatan periode '+rp(c.inc)+', biaya tetap '+rp(c.fixed)+', cicilan '+rp(c.debt)+', setoran tabungan '+rp(c.goals)+', belanja sejauh ini '+rp(c.spent)+'.');
+  if(r.unpaid.length) lines.push('Tagihan belum lunas: '+r.unpaid.map(function(f){return f.name+' '+rp(+f.amount||0)+' (tgl '+fmtDate(ds(dueDateIn(S.month,+f.day||1)))+')'}).join(', ')+'.');
+  if(S.goals.length) lines.push('Tujuan tabungan: '+S.goals.map(function(g){return g.name+' '+rp(+g.saved||0)+' dari '+rp(+g.target||0)}).join(', ')+'.');
+  lines.push('Hasil cek aplikasi: '+({ok:'Aman',warn:'Hati-hati',stop:'Tunda dulu'})[r.v]+'. '+cekWhy(r,amount));
+  lines.push('Tolong bantu pertimbangkan apakah aman dan apa alternatifnya.');
+  return lines.join('\n');
+}
+function copyText(t,ok){
+  t=String(t).replace(/\u00a0/g,' ');
+  var done=function(){showToast(ok)};
+  var fb=function(){var ta=h('textarea',{style:'position:fixed;top:0;left:0;opacity:0',readonly:true},t);document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){showToast('Gagal menyalin')}ta.remove()};
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,fb); else fb();
+}
+function cekRender(){
+  var el=document.getElementById('cekRes'); if(!el) return;
+  var amount=cekSt.amt, why=cekSt.why;
+  if(!amount){fill(el,h('div',{class:'ckhint'},'Isi jumlahnya, hasil muncul langsung. Dihitung di HP dari catatanmu sendiri, bukan nasihat keuangan.'),h('div',{class:'ckact'},h('button',{class:'btn quiet',type:'button',onclick:closeCek},'Batal')));return}
+  var r=cekCalc(amount,why,cekSt.defer);
+  var ico={ok:'✓',warn:'!',stop:'✕'}[r.v], word={ok:'Aman',warn:'Hati-hati',stop:'Tunda dulu'}[r.v];
+  var row=function(n,a,b,bad){return h('div',{class:'cknum'},h('span',{class:'n'},n),h('span',{class:'a'},a),h('span',{class:'a','aria-hidden':'true'},'→'),h('span',{class:'b'+(bad?' bad':'')},b))};
+  var jb=Math.max(0,r.free)/r.left, ja=Math.max(0,r.after)/r.left;
+  var go=h('button',{class:'btn '+(r.v==='stop'?'alt':'primary'),type:'button',onclick:cekRecord},r.v==='stop'?'Tetap catat':'Catat sebagai pengeluaran');
+  var ask=h('button',{class:'btn '+(r.v==='stop'?'primary':'alt'),type:'button',onclick:function(){copyText(cekSummary(r,amount,why),'Ringkasan disalin. Tempel di chat Claude.')}},'Diskusi dengan Claude');
+  fill(el,
+    h('div',{class:'ckverd '+r.v,role:'status'},h('div',{class:'ic','aria-hidden':'true'},ico),h('div',null,h('div',{class:'w'},word),h('div',{class:'why'},cekWhy(r,amount)))),
+    h('div',{class:'cknums'},
+      row('Sisa bebas periode',rp(r.free),rp(r.after),r.after<0),
+      row('Jatah harian',jb?fmtShort(jb):'Rp 0',ja?fmtShort(ja):'Rp 0',!ja&&amount>0),
+      r.unpaidSum?row('Tagihan belum lunas',rp(r.unpaidSum),r.after>=0?'tertutup':'kurang '+rp(-r.after),r.after<0):null),
+    h('div',{class:'cktip'},cekTip(r,amount,why)),
+    h('div',{class:'ckact'},r.v==='stop'?[ask,go]:[go,ask],h('button',{class:'btn quiet',type:'button',onclick:closeCek},'Batal')));
+}
+function cekDefer(){var b=document.getElementById('cekDefer'); return b?b.getAttribute('aria-checked')==='true':false}
+function openCek(){
+  if(S.month!==curKey()){S.month=curKey();document.getElementById('month').value=S.month;buildTxForm();renderDerived();save()}
+  var pre=document.getElementById('txAmt'), pv=pre?parseInt(pre.value.replace(/\D/g,''),10)||0:0;
+  cekSt={amt:pv,why:'Keinginan',defer:true};
+  var amt=h('input',{type:'text',id:'cekAmt',inputmode:'numeric',placeholder:'0','aria-label':'Berapa',value:pv?NF.format(pv):'',onfocus:function(e){e.target.select()},oninput:function(e){
+    var n=parseInt(e.target.value.replace(/\D/g,''),10)||0; e.target.value=n?NF.format(n):''; cekSt.amt=n; cekRender();
+  }});
+  var pills=h('div',{class:'catpills ckpills',role:'group','aria-label':'Untuk apa'},CEK_WHY.map(function(o){
+    return h('button',{type:'button','data-v':o,'aria-pressed':o===cekSt.why?'true':'false',onclick:function(){
+      cekSt.why=o; cekSt.defer=(o==='Keinginan');
+      pills.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===o?'true':'false')});
+      var sw=document.getElementById('cekDefer'); sw.setAttribute('aria-checked',cekSt.defer?'true':'false');
+      cekRender();
+    }},o);
+  }));
+  var sw=h('button',{type:'button',class:'ckrow',id:'cekDefer',role:'switch','aria-checked':'true',onclick:function(){
+    cekSt.defer=!cekSt.defer; this.setAttribute('aria-checked',cekSt.defer?'true':'false'); cekRender();
+  }},h('span',null,h('b',null,'Bisa ditunda?'),h('small',null,'Geser ke periode depan tanpa masalah')),h('span',{class:'ckswitch','aria-hidden':'true'},h('i')));
+  fill(document.getElementById('cekBody'),
+    h('div',null,h('div',{class:'ckl'},'Berapa'),h('div',{class:'ckamt'},h('span',null,'Rp'),amt)),
+    h('div',null,h('div',{class:'ckl'},'Untuk apa'),pills),
+    sw,h('div',{class:'ckres',id:'cekRes'}));
+  cekRender();
+  document.getElementById('cek').hidden=false; cekOpen=true;
+  if(!pv) setTimeout(function(){amt.focus()},60);
+}
+function closeCek(){
+  if(!cekOpen) return;
+  document.getElementById('cek').hidden=true; cekOpen=false;
+  if(document.activeElement&&document.activeElement.blur) document.activeElement.blur();
+}
+function cekRecord(){
+  var n=cekSt.amt, why=cekSt.why; closeCek();
+  var onLog=!document.querySelector('[data-tab="log"]').hidden;
+  if(!sheetOpen&&!onLog) openSheet(); else if(!sheetOpen) buildTxForm();
+  var amt=document.getElementById('txAmt'), note=document.getElementById('txNote');
+  if(amt) amt.value=NF.format(n);
+  if(note&&!note.value) note.value=why;
+  setCat(OTHER);
+  if(note) note.focus();
+  showToast('Pilih kategori lalu tekan Tambah pengeluaran');
 }
 function setTabH(){var n=document.querySelector('.tabs'); if(n&&n.offsetHeight) document.documentElement.style.setProperty('--tabh',n.offsetHeight+'px')}
 function renderChips(){
@@ -1393,6 +1542,7 @@ function buildTxForm(){
   fill(form,h('label',{for:'txAmt'},'Jumlah',h('div',{class:'amtrow'},h('span',null,'Rp'),amt)),
     h('div',{class:'lab2'},h('div',{style:'font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:8px'},'Kategori'),pills,cat),
     h('div',{class:'row2'},h('label',{for:'txNote'},'Catatan',note),h('label',{for:'txDate'},'Tanggal',date)),
+    h('button',{class:'btn cekbtn',type:'button',onclick:openCek},'Cek dulu sebelum beli'),
     h('button',{class:'btn primary',type:'submit'},'Tambah pengeluaran'));
   var keep=lastCat&&cats.indexOf(lastCat)>=0?lastCat:cats[0]; setCat(keep);
   form.onsubmit=function(e){
@@ -1597,7 +1747,9 @@ document.getElementById('repBtn').addEventListener('click',makeReport);
 document.getElementById('fab').addEventListener('click',openSheet);
 document.getElementById('sheetBg').addEventListener('click',closeSheet);
 document.getElementById('sheetClose').addEventListener('click',closeSheet);
-document.addEventListener('keydown',function(e){if(e.key==='Escape') closeSheet()});
+document.getElementById('cekBg').addEventListener('click',closeCek);
+document.getElementById('cekClose').addEventListener('click',closeCek);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(cekOpen) closeCek(); else closeSheet()}});
 window.addEventListener('resize',setTabH);
 if(window.visualViewport){var vv=window.visualViewport;var vvFix=function(){document.documentElement.style.setProperty('--kb',Math.max(0,window.innerHeight-vv.height-vv.offsetTop)+'px')};vv.addEventListener('resize',vvFix);vv.addEventListener('scroll',vvFix)}
 document.getElementById('icsPay').addEventListener('click',function(){exportIcs('pay')});

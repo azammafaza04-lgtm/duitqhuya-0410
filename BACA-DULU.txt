@@ -91,3 +91,15 @@ TAMPILAN BARU TAHAP 4 (versi 13)
 TAMPILAN BARU TAHAP 5 (versi 14)
 - Pola "ringkasan satu baris, ketuk untuk buka" kini juga dipakai di tab Ringkasan (Tagihan, Tujuan tabungan, Kesehatan keuangan, Ke mana uang pergi) dan Riwayat (grafik, pareto, perbandingan, ringkasan per periode, laporan).
 - Yang terbuka bawaannya: Tagihan di Ringkasan, serta grafik dan pareto di Riwayat. Pilihanmu diingat.
+
+
+VERSI 15 - CEK DULU SEBELUM BELI
+- Tombol "Cek dulu sebelum beli" ada di lembar + dan di tab Catat.
+- Isi jumlah, pilih untuk apa (Kondangan, Darurat, Kebutuhan, Keinginan), atur "Bisa ditunda?".
+- Hasil muncul langsung: Aman, Hati-hati, atau Tunda dulu, plus angka sebelum dan sesudah.
+- Aturan: Tunda dulu bila sisa bebas jadi minus dan bisa ditunda. Hati-hati bila minus tapi tidak bisa ditunda,
+  atau memakai lebih dari separuh sisa bebas (30% untuk keinginan yang bisa ditunda).
+- "Diskusi dengan Claude" menyalin ringkasan (termasuk nama tagihan dan tujuan tabungan) untuk ditempel di chat.
+- "Catat sebagai pengeluaran" mengisi form Catat, tinggal pilih kategori lalu tambah.
+- Semua dihitung di HP. Bukan nasihat keuangan.
+- Cara update sama: ganti semua file, tunggu 1-2 menit, tekan Perbarui aplikasi.
