@@ -231,6 +231,14 @@ body.kb .fab{display:none}
 .sheethead button{width:44px;height:44px;margin-right:-10px;border:0;background:none;color:var(--muted);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .sheethead svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabh,76px) + 20px);background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:14px;font-weight:500;z-index:70;max-width:calc(100% - 32px);text-align:center}
+.tright{display:flex;align-items:center;gap:8px;flex:none}
+.top{column-gap:8px}.top>div:first-child{min-width:0;flex:1 1 auto}.top h1{font-size:1.55rem}.top .eyebrow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tright .pnav button{width:40px}.tright .pnav .pmid{min-width:88px;width:auto}.eyebtn{width:44px;height:44px}
+.eyebtn{flex:none;width:46px;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;touch-action:manipulation}
+.eyebtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.eyebtn[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+body.hide .mny{-webkit-text-security:disc}
+body.hide .mny:focus{-webkit-text-security:none}
 #cek{z-index:62}
 .ckpills{gap:6px;flex-wrap:nowrap}.ckpills button{padding:0 10px!important;font-size:13px;flex:1 1 auto;white-space:nowrap}
 .cknum .n{max-width:110px;margin-right:auto}.cknum .b{margin-left:8px}
@@ -339,11 +347,12 @@ input[type=search]{-webkit-appearance:none;appearance:none}
 <div class="scroller" id="scroller"><div class="wrap">
   <header class="top">
     <div><p class="eyebrow" id="today"></p><h1>DuitQhu</h1></div>
+    <div class="tright"><button type="button" class="eyebtn" id="eyeBtn" aria-pressed="false" aria-label="Sembunyikan angka"></button>
     <div class="pnav" role="group" aria-label="Pilih periode">
       <button type="button" id="pPrev" aria-label="Periode sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
       <button type="button" class="pmid" id="pCur" aria-label="Kembali ke periode sekarang"><span id="pLabel"></span><span class="rng" id="periodRange"></span></button>
       <button type="button" id="pNext" aria-label="Periode berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
-    </div>
+    </div></div>
     <input type="month" id="month" class="vh" tabindex="-1" aria-hidden="true">
   </header>
   <div class="status" id="status" role="status"></div>
@@ -400,7 +409,7 @@ input[type=search]{-webkit-appearance:none;appearance:none}
         <h2>Periode gajian</h2>
         <p class="hint">Satu periode dihitung dari tanggal gajian sampai sehari sebelum gajian berikutnya. Belanja setelah gajian otomatis masuk periode berikutnya. Isi 31 untuk akhir bulan; bulan yang lebih pendek memakai hari terakhirnya. Sisa atau minus periode sebelumnya otomatis terbawa ke periode baru.</p>
         <label class="lab" for="payday">Tanggal gajian<input type="number" id="payday" class="in r" min="1" max="31" inputmode="numeric"></label>
-        <label class="lab" for="openBal">Saldo awal (Rp), boleh dikosongkan<input type="text" id="openBal" class="in r" inputmode="numeric"></label>
+        <label class="lab" for="openBal">Saldo awal (Rp), boleh dikosongkan<input type="text" id="openBal" class="in r mny" inputmode="numeric"></label>
         <div class="note2" id="periodInfo" style="color:var(--muted)"></div>
       </section>
       <div id="editors" style="display:flex;flex-direction:column;gap:10px"></div>
@@ -474,7 +483,9 @@ input[type=search]{-webkit-appearance:none;appearance:none}
 'use strict';
 var uid=function(){return Math.random().toString(36).slice(2,9)};
 var NF=new Intl.NumberFormat('id-ID',{maximumFractionDigits:0});
-var rp=function(n){return (n<0?'−':'')+'Rp '+NF.format(Math.abs(Math.round(n)))};
+var HIDE=false,RAW=false;
+function withRaw(fn){var o=RAW;RAW=true;try{return fn()}finally{RAW=o}}
+var rp=function(n){if(HIDE&&!RAW) return 'Rp \u2022\u2022\u2022\u2022\u2022\u2022\u2022';return (n<0?'−':'')+'Rp '+NF.format(Math.abs(Math.round(n)))};
 var pc=function(n){return (isFinite(n)?Math.round(n):0)+'%'};
 var sum=function(a,k){return a.reduce(function(s,x){return s+(+x[k]||0)},0)};
 var clamp=function(n,a,b){return Math.min(b,Math.max(a,n))};
@@ -935,7 +946,7 @@ function editRow(t){
   var d=h('input',{type:'date',class:'in',value:t.date,'aria-label':'Tanggal'});
   var cat=h('select',{'aria-label':'Kategori'},catOptions(t.cat).map(function(o){return h('option',{value:o},o)}));cat.value=t.cat;
   var n=h('input',{type:'text',class:'in',value:t.note||'','aria-label':'Catatan'});
-  var a=h('input',{type:'text',inputmode:'numeric',class:'in r',value:NF.format(+t.amount||0),'aria-label':'Jumlah',onfocus:function(e){e.target.select()}});
+  var a=h('input',{type:'text',inputmode:'numeric',class:'in r mny',value:NF.format(+t.amount||0),'aria-label':'Jumlah',onfocus:function(e){e.target.select()}});
   return h('div',{class:'li editrow'},h('div',{class:'editgrid'},
     h('label',null,'Tanggal',d),h('label',null,'Kategori',cat),
     h('label',{class:'full'},'Catatan',n),h('label',{class:'full'},'Jumlah (Rp)',a),
@@ -949,13 +960,14 @@ function editRow(t){
       h('button',{class:'btn',type:'button',style:'color:var(--crit)',onclick:function(){S.tx=S.tx.filter(function(x){return x.id!==t.id});editingTx=null;changed(false)}},'Hapus'))));
 }
 function fmtShort(n){
+  if(HIDE&&!RAW) return '\u2022\u2022\u2022';
   n=Math.round(n);
   if(n>=1e6) return (n/1e6).toFixed(n>=1e7?0:1).replace('.',',')+'jt';
   if(n>=1e3) return Math.round(n/1e3)+'rb';
   return String(n);
 }
 /* ---------- tab Data: kelompok dan bagian yang bisa dilipat ---------- */
-var VERSION_TXT='Versi 15 \u00b7 5 Des 2026', accOpen={};
+var VERSION_TXT='Versi 16 \u00b7 5 Des 2026', accOpen={};
 function enhanceAcc(sec,id){
   if(!sec||sec.classList.contains('acc')) return;
   var h2=sec.querySelector('h2'); if(!h2) return;
@@ -1056,7 +1068,8 @@ function cekTip(r,amount,why){
   if(r.v==='warn') return r.postpone?'Kalau bisa digeser ke periode depan, sisa bebas tetap utuh. Atau cari yang lebih murah, kisaran '+rp(Math.round(amount/2/50000)*50000||50000)+'.':'Tidak bisa ditunda, jadi atur jatah harian beberapa hari ke depan supaya sisa bebas tidak habis.';
   return 'Aman. Setelah ini jatah harianmu sekitar '+rp(Math.max(0,r.after)/r.left)+'.';
 }
-function cekSummary(r,amount,why){
+function cekSummary(a,b,c){return withRaw(function(){return cekSummary0(a,b,c)})}
+function cekSummary0(r,amount,why){
   var c=r.c, lines=[];
   lines.push('Aku mau konsultasi pengeluaran mendadak.');
   lines.push('Rencana: '+rp(amount)+' untuk '+why+(r.postpone?' (bisa ditunda)':' (tidak bisa ditunda)')+'.');
@@ -1075,7 +1088,8 @@ function copyText(t,ok){
   var fb=function(){var ta=h('textarea',{style:'position:fixed;top:0;left:0;opacity:0',readonly:true},t);document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){showToast('Gagal menyalin')}ta.remove()};
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,fb); else fb();
 }
-function cekRender(){
+function cekRender(){return withRaw(cekRender0)}
+function cekRender0(){
   var el=document.getElementById('cekRes'); if(!el) return;
   var amount=cekSt.amt, why=cekSt.why;
   if(!amount){fill(el,h('div',{class:'ckhint'},'Isi jumlahnya, hasil muncul langsung. Dihitung di HP dari catatanmu sendiri, bukan nasihat keuangan.'),h('div',{class:'ckact'},h('button',{class:'btn quiet',type:'button',onclick:closeCek},'Batal')));return}
@@ -1137,6 +1151,17 @@ function cekRecord(){
   if(note) note.focus();
   showToast('Pilih kategori lalu tekan Tambah pengeluaran');
 }
+
+/* ---------- sembunyikan angka ---------- */
+var EYE_ON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+var EYE_OFF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.6 18.6 0 0 1 5.1-5.9M9.9 5.1A10 10 0 0 1 12 5c7 0 11 7 11 7a18.5 18.5 0 0 1-2.2 3.2M1 1l22 22"/></svg>';
+function syncEye(){
+  var b=document.getElementById('eyeBtn'); if(!b) return;
+  b.innerHTML=HIDE?EYE_OFF:EYE_ON; b.setAttribute('aria-pressed',HIDE?'true':'false');
+  b.setAttribute('aria-label',HIDE?'Tampilkan angka':'Sembunyikan angka');
+  document.body.classList.toggle('hide',HIDE);
+}
+function setHide(v){HIDE=!!v;syncEye();setMeta({hide:HIDE});renderDerived();if(cekOpen) cekRender()}
 function setTabH(){var n=document.querySelector('.tabs'); if(n&&n.offsetHeight) document.documentElement.style.setProperty('--tabh',n.offsetHeight+'px')}
 function renderChips(){
   var el=document.getElementById('chips'); if(!el) return;
@@ -1264,7 +1289,7 @@ function renderHistory(c){
       h('div',{class:'catrow',style:'font-weight:600'},h('span',null,'Total'),h('span',{class:'num'},rp(tc)),tc===tp?h('span',{class:'b'},'Sama'):tc>tp?pill('warn','Naik '+rp(tc-tp)):pill('good','Turun '+rp(tp-tc))));
   }
   var tbl=document.getElementById('histTable');
-  var nm=function(v){return (v<0?'−':'')+NF.format(Math.abs(Math.round(v)))};
+  var nm=function(v){return (HIDE&&!RAW)?'\u2022\u2022\u2022\u2022\u2022':(v<0?'−':'')+NF.format(Math.abs(Math.round(v)))};
   var lbl=function(k){return shortMonth(k)+' '+k.slice(2,4)};
   fill(tbl,h('div',{class:'scroll'},h('table',{class:'mini'},
     h('thead',null,h('tr',null,h('th',null,'Bulan'),h('th',null,'Keluar (Rp)'),h('th',null,'Masuk lain (Rp)'),h('th',null,'Saldo akhir (Rp)'))),
@@ -1428,7 +1453,7 @@ var repUrl='';
 function makeReport(){
   var k=S.month, box=document.getElementById('repBox');
   try{
-    var cv=drawReport(k);
+    var cv=withRaw(function(){return drawReport(k)});
     cv.toBlob(function(b){
       if(!b){setStatus('Gagal membuat laporan.','crit');return}
       var name='duitqhu-laporan-'+k+'.png';
@@ -1481,7 +1506,8 @@ function buildIcs(kind){
   L.push('END:VCALENDAR');
   return L.map(icsFold).join('\r\n')+'\r\n';
 }
-async function exportIcs(kind){
+async function exportIcs(kind){return withRaw(function(){return exportIcs0(kind)})}
+async function exportIcs0(kind){
   var name=kind==='pay'?'duitqhu-pengingat-gajian.ics':'duitqhu-pengingat-cadangan.ics';
   try{await shareFile(new File([buildIcs(kind)],name,{type:'text/calendar'}));setStatus('File pengingat dibuat: '+name,'good')}
   catch(e){if(!e||e.name!=='AbortError') setStatus('Gagal membuat pengingat.','crit')}
@@ -1502,7 +1528,7 @@ function field(sec,r,c){
   var label=c.l+' '+(r.name||'');
   var upd=function(v){r[c.k]=v;changed(false)};
   if(c.t==='text') return h('input',{type:'text',class:'in','aria-label':label,value:r[c.k]||'',onchange:function(e){upd(e.target.value)}});
-  if(c.t==='money') return h('input',{type:'text',inputmode:'numeric',class:'in r','aria-label':label,value:NF.format(+r[c.k]||0),onfocus:function(e){e.target.select()},onchange:function(e){var n=parseInt(e.target.value.replace(/\D/g,''),10)||0;e.target.value=NF.format(n);upd(n)}});
+  if(c.t==='money') return h('input',{type:'text',inputmode:'numeric',class:'in r mny','aria-label':label,value:NF.format(+r[c.k]||0),onfocus:function(e){e.target.select()},onchange:function(e){var n=parseInt(e.target.value.replace(/\D/g,''),10)||0;e.target.value=NF.format(n);upd(n)}});
   if(c.t==='day') return h('input',{type:'number',min:'1',max:'31',class:'in r','aria-label':label,value:r[c.k]||1,style:'width:72px',onchange:function(e){var n=clamp(parseInt(e.target.value,10)||1,1,31);e.target.value=n;upd(n)}});
   if(c.t==='rate') return h('input',{type:'number',min:'0',step:'0.1',class:'in r','aria-label':label,value:r[c.k]||0,style:'width:86px',onchange:function(e){var n=Math.max(0,parseFloat(e.target.value)||0);e.target.value=n;upd(n)}});
   var s=h('select',{'aria-label':label,onchange:function(e){upd(e.target.value)}},c.o.map(function(o){return h('option',{value:o},o)}));
@@ -1745,6 +1771,7 @@ document.getElementById('exportBtn').addEventListener('click',exportBackup);
 document.getElementById('csvBtn').addEventListener('click',exportCsv);
 document.getElementById('repBtn').addEventListener('click',makeReport);
 document.getElementById('fab').addEventListener('click',openSheet);
+document.getElementById('eyeBtn').addEventListener('click',function(){setHide(!HIDE)});
 document.getElementById('sheetBg').addEventListener('click',closeSheet);
 document.getElementById('sheetClose').addEventListener('click',closeSheet);
 document.getElementById('cekBg').addEventListener('click',closeCek);
@@ -1773,6 +1800,7 @@ document.getElementById('txAll').addEventListener('change',function(e){txAll=e.t
 document.getElementById('pickFile').addEventListener('change',function(e){readImport(e.target.files[0]);e.target.value=''});
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){showTab(b.getAttribute('data-go'))})});
 S.month=curKey();lastCur=S.month;
+HIDE=!!meta().hide;syncEye();
 buildAll();initAcc();document.getElementById('editors').__accReady=true;showTab(meta().tab||'home');setTabH();renderBackupNote();renderRepNote();initLock();
 setStatus(loaded?'Data tersimpan di HP ini':'');
 try{if(navigator.storage&&navigator.storage.persist) navigator.storage.persist()}catch(e){}

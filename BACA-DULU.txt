@@ -103,3 +103,11 @@ VERSI 15 - CEK DULU SEBELUM BELI
 - "Catat sebagai pengeluaran" mengisi form Catat, tinggal pilih kategori lalu tambah.
 - Semua dihitung di HP. Bukan nasihat keuangan.
 - Cara update sama: ganti semua file, tunggu 1-2 menit, tekan Perbarui aplikasi.
+
+
+VERSI 16 - SEMBUNYIKAN ANGKA
+- Ikon mata di sebelah pemilih periode: satu ketukan menyamarkan semua nominal di semua tab.
+- Kolom nominal di tab Data dan form edit ikut disamarkan, dan terlihat saat diketuk untuk diedit.
+- Pilihan diingat saat aplikasi dibuka lagi.
+- Lembar Cek, ringkasan untuk Claude, laporan gambar, cadangan, dan CSV tetap memakai angka asli.
+- Cara update sama: ganti semua file, tunggu 1-2 menit, tekan Perbarui aplikasi.
