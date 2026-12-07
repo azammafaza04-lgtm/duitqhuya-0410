@@ -336,7 +336,7 @@ input[type=search]{-webkit-appearance:none;appearance:none}
 </style></head><body>
 <div class="lock cover" id="lock" role="dialog" aria-modal="true" aria-label="Kunci DuitQhu">
   <div class="lockbrand">DuitQhu</div>
-  <div class="wm" style="margin-top:-8px">Dibuat oleh ScribblebyMafazaa</div>
+  <div class="wm" style="margin-top:-8px">ScribblebyMafazaa</div>
   <div class="padwrap" id="padwrap">
     <div class="ptitle" id="ptitle"></div>
     <div class="psub" id="psub"></div>
@@ -445,7 +445,7 @@ input[type=search]{-webkit-appearance:none;appearance:none}
         <h2>Versi aplikasi</h2>
         <p class="hint">Jika setelah mengunggah pembaruan ke GitHub tampilan masih lama, tekan tombol ini. Data Anda tidak terhapus.</p>
         <div><button class="btn" id="updateBtn" type="button">Perbarui aplikasi</button></div>
-        <p class="wm" style="margin:14px 0 0">Dibuat oleh ScribblebyMafazaa</p>
+        <p class="wm" style="margin:14px 0 0">ScribblebyMafazaa</p>
       </section>
       <section class="panel" id="panel-clear">
         <h2>Hapus data</h2>
@@ -970,7 +970,7 @@ function fmtShort(n){
   return String(n);
 }
 /* ---------- tab Data: kelompok dan bagian yang bisa dilipat ---------- */
-var VERSION_TXT='Versi 17 \u00b7 7 Des 2026', accOpen={};
+var VERSION_TXT='Versi 18 \u00b7 7 Des 2026', accOpen={};
 function enhanceAcc(sec,id){
   if(!sec||sec.classList.contains('acc')) return;
   var h2=sec.querySelector('h2'); if(!h2) return;
@@ -1446,7 +1446,7 @@ function drawReport(k){
     if(names.length>8) T('+ '+(names.length-8)+' kategori lain, lihat di aplikasi',cxN,yt+44,20,400,C.mut);
   }
   y+=cH+36;
-  T('DuitQhu · dibuat oleh ScribblebyMafazaa · '+new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}),W/2,y+16,22,400,C.mut,'center');
+  T('DuitQhu · ScribblebyMafazaa · '+new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}),W/2,y+16,22,400,C.mut,'center');
   y+=60;
   var out=document.createElement('canvas'); out.width=W; out.height=y;
   out.getContext('2d').drawImage(big,0,0,W,y,0,0,W,y);

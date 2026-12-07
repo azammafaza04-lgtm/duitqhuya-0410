@@ -113,5 +113,5 @@ VERSI 16 - SEMBUNYIKAN ANGKA
 - Cara update sama: ganti semua file, tunggu 1-2 menit, tekan Perbarui aplikasi.
 
 
-VERSI 17 - KETERANGAN PEMBUAT
-- "Dibuat oleh ScribblebyMafazaa" tampil di layar kunci, di Data > Aplikasi > Versi, dan di bagian bawah gambar laporan.
+VERSI 17-18 - KETERANGAN PEMBUAT
+- "ScribblebyMafazaa" tampil di layar kunci, di Data > Aplikasi > Versi, dan di bagian bawah gambar laporan.
