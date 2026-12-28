@@ -115,3 +115,17 @@ VERSI 16 - SEMBUNYIKAN ANGKA
 
 VERSI 17-18 - KETERANGAN PEMBUAT
 - "ScribblebyMafazaa" tampil di layar kunci, di Data > Aplikasi > Versi, dan di bagian bawah gambar laporan.
+
+
+VERSI 18.1 - HEADER TIDAK TERTUTUP
+- Bagian paling atas (judul DuitQhu, ikon mata, pemilih periode) diberi jarak dari poni atau status bar iPhone.
+
+
+VERSI 19 - TAMPILAN TANPA LIPATAN
+- Semua bagian terbuka, tidak ada lagi lipatan. Banner jadi satu baris ("7 tagihan lewat tanggal" dengan tombol Lihat) dan hanya muncul di Ringkasan.
+- Ringkasan: batang "Ke mana uang periode ini pergi" ada di atas, lima angka kunci digantikan batang itu.
+- Catat: tombol tanggal Hari ini, Kemarin, Pilih. Cek dulu sebelum beli jadi ikon perisai di samping tombol Tambah.
+- Riwayat: empat segmen (Grafik, Kategori, Banding, Catatan) dan tiga angka ringkasan di atas.
+- Data: baris pintasan (Periode, Pendapatan, Biaya, Anggaran, Tabungan, Keamanan, Aplikasi), semua bagian terbuka.
+- Tombol + hanya tampil di Ringkasan dan Riwayat.
+- Cara update sama: ganti semua file, tunggu 1-2 menit, tekan Perbarui aplikasi.
